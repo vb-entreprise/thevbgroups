@@ -1,0 +1,444 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Accessibility Styles */
+.skip-link {
+  @apply sr-only;
+}
+
+.skip-link:focus {
+  @apply not-sr-only fixed left-0 top-0 z-50 w-full bg-vb-primary text-white text-center py-3;
+}
+
+/* Focus Styles */
+*:focus-visible {
+  @apply outline-none ring-2 ring-vb-primary ring-offset-2;
+}
+
+/* High Contrast Mode Support */
+@media (forced-colors: active) {
+  * {
+    @apply border-current;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Screen Reader Only */
+.sr-only {
+  @apply absolute w-px h-px p-0 -m-px overflow-hidden whitespace-nowrap border-0;
+}
+
+.sr-only-focusable:not(:focus) {
+  @apply absolute w-px h-px p-0 -m-px overflow-hidden whitespace-nowrap border-0;
+}
+
+/* Loading States */
+.loading-overlay {
+  @apply fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50;
+}
+
+.loading-spinner {
+  @apply animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-vb-primary;
+}
+
+/* Interactive Elements */
+button, 
+a[role="button"] {
+  @apply cursor-pointer select-none;
+}
+
+/* Form Elements */
+input:not([type="checkbox"]):not([type="radio"]),
+textarea,
+select {
+  @apply w-full px-4 py-2 border border-gray-300 rounded-md focus:border-vb-primary focus:ring-2 focus:ring-vb-primary focus:ring-opacity-50;
+}
+
+/* Error States */
+.error-text {
+  @apply text-red-600 text-sm mt-1;
+}
+
+.input-error {
+  @apply border-red-500 focus:border-red-500 focus:ring-red-500;
+}
+
+/* Success States */
+.success-text {
+  @apply text-green-600 text-sm mt-1;
+}
+
+.input-success {
+  @apply border-green-500 focus:border-green-500 focus:ring-green-500;
+}
+
+/* Print Styles */
+@media print {
+  .no-print {
+    @apply hidden;
+  }
+  
+  a[href]:after {
+    content: " (" attr(href) ")";
+  }
+}
+
+/* Line Clamp Utilities */
+.line-clamp-1 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+
+.line-clamp-2 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.line-clamp-3 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+/* Package Card Optimizations */
+.package-card {
+  min-height: 600px;
+  display: flex;
+  flex-direction: column;
+}
+
+.package-card .features-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.package-card .cta-section {
+  margin-top: auto;
+}
+
+/* Responsive text sizing */
+@media (max-width: 768px) {
+  .package-card {
+    min-height: auto;
+  }
+}
+
+/* TractionOS Guarantee Highlight */
+.guarantee-highlight {
+  background: linear-gradient(135deg, #fed7aa 0%, #fecaca 100%);
+  border: 2px solid #fb923c;
+  box-shadow: 0 4px 12px rgba(251, 146, 60, 0.2);
+}
+
+.guarantee-highlight p {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Package Badge Styling */
+.package-badge {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Base Typography */
+body {
+  @apply text-gray-900 leading-normal;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Heading Styles */
+h1, h2, h3, h4, h5, h6 {
+  @apply font-bold tracking-tight;
+}
+
+h1 {
+  @apply text-4xl md:text-5xl mb-6;
+}
+
+h2 {
+  @apply text-3xl md:text-4xl mb-5;
+}
+
+h3 {
+  @apply text-2xl md:text-3xl mb-4;
+}
+
+/* Link Styles */
+a:not([class]) {
+  @apply text-vb-primary underline hover:text-opacity-80 focus:outline-none focus:ring-2 focus:ring-vb-primary focus:ring-offset-2;
+}
+
+/* List Styles */
+ul:not([class]),
+ol:not([class]) {
+  @apply pl-5 space-y-2 mb-4;
+}
+
+ul:not([class]) {
+  @apply list-disc;
+}
+
+ol:not([class]) {
+  @apply list-decimal;
+}
+
+/* Table Styles */
+table:not([class]) {
+  @apply w-full border-collapse mb-4;
+}
+
+table:not([class]) th,
+table:not([class]) td {
+  @apply border p-2 text-left;
+}
+
+table:not([class]) th {
+  @apply bg-gray-100 font-semibold;
+}
+
+/* Code Blocks */
+pre, code {
+  @apply font-mono bg-gray-100 rounded px-2 py-1;
+}
+
+pre {
+  @apply p-4 overflow-x-auto;
+}
+
+pre code {
+  @apply p-0 bg-transparent;
+}
+
+/* Blockquotes */
+blockquote {
+  @apply pl-4 border-l-4 border-vb-primary italic my-4;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  @apply w-2;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-vb-primary rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-opacity-80;
+}
+
+/* Selection */
+::selection {
+  @apply bg-vb-primary text-white;
+}
+
+/* VB Groups Color Palette Variables */
+:root {
+  /* Brand Colors */
+  --primary-blue: #1E4BF2;
+  --sky-blue: #A9C9FF;
+  --pure-white: #FFFFFF;
+  --slate-gray: #2E2E2E;
+  --light-gray: #EDEDED;
+  --skin-peach: #F9D5BB;
+  --deep-black: #000000;
+  
+  /* Gradient Combinations */
+  --hero-gradient: linear-gradient(135deg, var(--slate-gray) 0%, var(--primary-blue) 100%);
+  --cta-gradient: linear-gradient(90deg, var(--primary-blue) 0%, var(--sky-blue) 100%);
+  --section-gradient: linear-gradient(180deg, var(--pure-white) 0%, var(--light-gray) 100%);
+}
+
+/* Custom component styles with new color palette */
+@layer components {
+  .btn-primary {
+    @apply bg-vb-primary hover:bg-vb-primary/90 text-vb-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl;
+  }
+  
+  .btn-secondary {
+    @apply bg-vb-white hover:bg-vb-light text-vb-slate border border-vb-light font-semibold py-3 px-6 rounded-lg transition-all duration-300;
+  }
+  
+  .card-shadow {
+    box-shadow: 0 4px 6px -1px rgba(46, 46, 46, 0.1), 0 2px 4px -1px rgba(46, 46, 46, 0.06);
+  }
+  
+  .hero-section {
+    background: var(--hero-gradient);
+  }
+  
+  .text-heading {
+    @apply text-vb-slate font-bold;
+  }
+  
+  .text-body {
+    @apply text-vb-slate;
+  }
+  
+  .text-muted {
+    @apply text-vb-slate/60;
+  }
+  
+  .border-accent {
+    @apply border-vb-light;
+  }
+
+  /* Lead Magnet Popup Styles */
+  .popup-overlay {
+    @apply fixed inset-0 bg-black/70 flex items-center justify-center z-[1000];
+  }
+
+  .popup-content {
+    @apply bg-white p-8 rounded-xl max-w-[500px] w-[90%] relative shadow-2xl;
+    animation: slideIn 0.4s ease-out;
+  }
+
+  .close-button {
+    @apply absolute top-2 right-2 bg-transparent border-none text-2xl cursor-pointer text-gray-600 p-2 rounded-full hover:bg-gray-100 transition-colors;
+  }
+
+  .popup-header h2 {
+    @apply text-[#1E4BF2] mb-4 text-2xl font-bold;
+  }
+
+  .popup-header p {
+    @apply text-gray-700 mb-4 text-lg;
+  }
+
+  .popup-header ul {
+    @apply list-none p-0 mb-6;
+  }
+
+  .popup-header li {
+    @apply mb-3 text-gray-600 text-base flex items-center;
+  }
+
+  .popup-form {
+    @apply flex flex-col gap-4;
+  }
+
+  .email-input {
+    @apply p-3 border-2 border-gray-200 rounded-lg text-base transition-colors focus:border-[#1E4BF2] focus:outline-none;
+  }
+
+  .submit-button {
+    @apply bg-[#1E4BF2] text-white py-4 px-6 rounded-lg text-lg font-semibold cursor-pointer transition-colors hover:bg-[#1539c7];
+  }
+
+  .privacy-note {
+    @apply text-center text-gray-500 text-sm mt-2;
+  }
+
+  .error-message {
+    @apply text-red-500 text-sm -mt-2;
+  }
+
+  .success-message {
+    @apply text-center py-8;
+  }
+
+  .success-message h2 {
+    @apply text-[#1E4BF2] mb-4;
+  }
+
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Gradient animation for hero section */
+@keyframes gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-gradient {
+  background-size: 200% auto;
+  animation: gradient 3s linear infinite;
+}
+
+/* Additional utility classes for gradients */
+.bg-gradient-primary {
+  @apply bg-gradient-to-r from-vb-primary to-vb-sky;
+}
+
+.bg-gradient-light {
+  @apply bg-gradient-to-br from-vb-sky/10 to-vb-white;
+}
+
+.bg-gradient-dark {
+  @apply bg-gradient-to-br from-vb-slate to-vb-black;
+}
+
+/* Text gradient utilities */
+.text-gradient-primary {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-vb-primary to-vb-sky;
+}
+
+/* Interactive hover effects */
+.hover-lift {
+  @apply transition-transform duration-300 hover:-translate-y-1;
+}
+
+.hover-glow {
+  @apply transition-shadow duration-300 hover:shadow-lg hover:shadow-vb-primary/20;
+}
+
+/* Card styles */
+.card-base {
+  @apply bg-vb-white rounded-lg shadow-md border border-vb-light p-6 hover:shadow-lg transition-shadow duration-300;
+}
+
+.card-hover {
+  @apply hover:border-vb-primary/20 hover:shadow-vb-primary/10;
+}
+
+/* Button variations */
+.btn-outline {
+  @apply border-2 border-vb-primary text-vb-primary hover:bg-vb-primary/10 transition-colors duration-300;
+}
+
+.btn-light {
+  @apply bg-vb-light text-vb-slate hover:bg-vb-light/80 transition-colors duration-300;
+}

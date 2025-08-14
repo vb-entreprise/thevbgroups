@@ -1,0 +1,35 @@
+# Enable rewrite engine
+RewriteEngine On
+RewriteBase /
+
+# Set proper MIME types
+AddType text/css .css
+AddType application/javascript .js
+AddType application/javascript .mjs
+AddType image/svg+xml .svg
+
+# Enable CORS
+Header set Access-Control-Allow-Origin "*"
+Header set Access-Control-Allow-Methods "GET, POST, OPTIONS"
+Header set Access-Control-Allow-Headers "Content-Type"
+
+# Cache static assets
+<FilesMatch "\.(css|js|mjs|jpg|jpeg|png|gif|svg)$">
+    Header set Cache-Control "max-age=31536000, public"
+</FilesMatch>
+
+# If the request is for a static file in the dist directory, serve it from there
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_URI} \.(css|js|mjs|jpg|jpeg|png|gif|svg)$
+RewriteRule ^(.*)$ dist/$1 [L]
+
+# Forward all other requests to Node.js server
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(.*)$ http://localhost:8080/$1 [P,L]
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the “ea-php83” package as the default “PHP” programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php83 .php .php8 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit
