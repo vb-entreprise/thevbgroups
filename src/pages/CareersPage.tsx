@@ -506,10 +506,10 @@ const CareersPage: React.FC = () => {
             className="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center"
           >
             {[
-              { number: '50+', label: 'Team Members', icon: Users },
-              { number: '95%', label: 'Employee Satisfaction', icon: Heart },
-              { number: '3.2x', label: 'Average Salary Growth', icon: TrendingUp },
-              { number: '24', label: 'Average Age', icon: Calendar },
+              { number: 'Growing', label: 'Team', icon: Users },
+              { number: 'Strong', label: 'Company Culture', icon: Heart },
+              { number: 'Career', label: 'Growth Opportunities', icon: TrendingUp },
+              { number: 'Diverse', label: 'Team Environment', icon: Calendar },
             ].map((stat, index) => (
               <motion.div
                 key={index}

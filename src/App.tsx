@@ -35,7 +35,6 @@ const BlogPage = lazy(() => import('./pages/BlogPage'));
 const BlogDetailPage = lazy(() => import('./pages/BlogDetailPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 const CareersPage = lazy(() => import('./pages/CareersPage'));
-const PartnersPage = lazy(() => import('./pages/PartnersPage'));
 const WelcomePage = lazy(() => import('./pages/WelcomePage'));
 const TermsPage = lazy(() => import('./pages/TermsPage'));
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
@@ -90,7 +89,6 @@ function App() {
                     <Route path="/blog/:slug" element={<BlogDetailPage />} />
                     <Route path="/contact" element={<ContactPage />} />
                     <Route path="/careers" element={<CareersPage />} />
-                    <Route path="/partners" element={<PartnersPage />} />
                     <Route path="/welcome" element={<WelcomePage />} />
                     <Route path="/terms" element={<TermsPage />} />
                     <Route path="/privacy" element={<PrivacyPage />} />

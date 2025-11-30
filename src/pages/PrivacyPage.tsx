@@ -385,7 +385,7 @@ Version Control:
                 </div>
                 <div className="flex items-center justify-center space-x-3 text-gray-700">
                   <Phone className="w-5 h-5 text-primary-600" />
-                  <span>+91 08062181876</span>
+                  <span>+918347975060</span>
                 </div>
               </div>
 

@@ -135,13 +135,13 @@ const Chatbot: React.FC = () => {
     if (lowerQuestion.includes("service") || lowerQuestion.includes("offer")) {
       response = "We offer a wide range of services including web development, mobile app development, digital marketing, and more. Would you like to know more about any specific service?";
     } else if (lowerQuestion.includes("price") || lowerQuestion.includes("cost") || lowerQuestion.includes("quote")) {
-              response = "Our pricing varies based on project requirements. For a detailed quote, please call us at +91 08062181876 or contact us at info@thevbgroups.com.";
+              response = "Our pricing varies based on project requirements. For a detailed quote, please call us at +918347975060 or contact us at info@thevbgroups.com.";
     } else if (lowerQuestion.includes("contact") || lowerQuestion.includes("reach") || lowerQuestion.includes("talk")) {
-              response = "You can reach us by:\n1. Phone: +91 08062181876\n2. Email: info@thevbgroups.com\n3. WhatsApp: +91 08062181876\n\nOur office hours are Mon-Fri 9am-6pm IST.";
+              response = "You can reach us by:\n1. Phone: +918347975060\n2. Email: info@thevbgroups.com\n3. WhatsApp: +918347975060\n\nOur office hours are Mon-Fri 9am-6pm IST.";
     } else if (lowerQuestion.includes("location") || lowerQuestion.includes("address") || lowerQuestion.includes("office")) {
-              response = "We are a digital-first company serving clients globally. You can reach us via phone at +91 08062181876 or email at info@thevbgroups.com. Our business hours are Monday to Friday, 9am to 6pm IST.";
+              response = "We are a digital-first company serving clients globally. You can reach us via phone at +918347975060 or email at info@thevbgroups.com. Our business hours are Monday to Friday, 9am to 6pm IST.";
     } else {
-              response = "Thank you for your question. For detailed information, please call us at +91 08062181876 or email us at info@thevbgroups.com.";
+              response = "Thank you for your question. For detailed information, please call us at +918347975060 or email us at info@thevbgroups.com.";
     }
 
     addBotMessage(response);
@@ -160,6 +160,12 @@ const Chatbot: React.FC = () => {
         },
         body: JSON.stringify(contactData)
       });
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({ error: `HTTP error! status: ${response.status}` }));
+        console.error('Failed to send chatbot lead:', errorData.error || `Server error: ${response.status}`);
+        return;
+      }
 
       const result = await response.json();
       

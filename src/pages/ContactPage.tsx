@@ -83,6 +83,12 @@ const ContactPage: React.FC = () => {
       });
 
       console.log('Response status:', response.status);
+      
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({ error: `HTTP error! status: ${response.status}` }));
+        throw new Error(errorData.error || `Server error: ${response.status}`);
+      }
+
       const result = await response.json();
       console.log('Response data:', result);
 
@@ -101,7 +107,35 @@ const ContactPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
+    <div className="min-h-screen pt-20">
+      {/* Hero Section */}
+      <section className="py-20 lg:py-24 bg-gradient-to-br from-primary-50 to-accent-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+            className="text-center max-w-4xl mx-auto"
+          >
+            <motion.h1 
+              variants={itemVariants}
+              className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6"
+            >
+              Get In <span className="bg-gradient-to-r from-primary-600 to-accent-500 bg-clip-text text-transparent">Touch</span>
+            </motion.h1>
+            
+            <motion.p 
+              variants={itemVariants}
+              className="text-lg lg:text-xl text-gray-600 leading-relaxed mb-8"
+            >
+              We're here to help you succeed. Reach out through any of these channels 
+              and let's start building something amazing together.
+            </motion.p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Contact Information Section */}
       <section className="py-20 lg:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
@@ -117,8 +151,7 @@ const ContactPage: React.FC = () => {
               <motion.div variants={itemVariants}>
                 <h2 className="text-3xl font-bold text-gray-900 mb-4">Contact Information</h2>
                 <p className="text-gray-600 leading-relaxed mb-8">
-                  We're here to help you succeed. Reach out through any of these channels 
-                  and let's start building something amazing together.
+                  Connect with us through any of these channels. We're always ready to help.
                 </p>
               </motion.div>
 
@@ -130,8 +163,8 @@ const ContactPage: React.FC = () => {
                   </div>
                   <div>
                     <h3 className="text-lg font-semibold text-gray-900">Phone</h3>
-                    <a href="tel:+91 08062181876" className="text-gray-600 mt-1 hover:text-primary-600">
-                      +91 08062181876
+                    <a href="tel:+918347975060" className="text-gray-600 mt-1 hover:text-primary-600">
+                      +918347975060
                     </a>
                   </div>
                 </div>
@@ -142,7 +175,7 @@ const ContactPage: React.FC = () => {
                   </div>
                   <div>
                     <h3 className="text-lg font-semibold text-gray-900">Location</h3>
-                    <p className="text-gray-600 mt-1">Bangalore, India</p>
+                    <p className="text-gray-600 mt-1">Gujarat, India</p>
                   </div>
                 </div>
 
@@ -171,8 +204,8 @@ const ContactPage: React.FC = () => {
                     <MessageCircle className="w-6 h-6 text-primary-600" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-semibold text-gray-900">24/7 Support</h3>
-                    <p className="text-gray-600 mt-1">Round-the-clock assistance for critical issues.</p>
+                    <h3 className="text-lg font-semibold text-gray-900">Reliable Support</h3>
+                    <p className="text-gray-600 mt-1">Dedicated assistance during business hours.</p>
                   </div>
                 </div>
               </motion.div>
@@ -224,8 +257,8 @@ const ContactPage: React.FC = () => {
                       <MessageCircle className="w-6 h-6 text-primary-600" />
                     </div>
                     <div>
-                      <h3 className="text-lg font-semibold text-gray-900">24/7 Support</h3>
-                      <p className="text-gray-600 mt-1">Round-the-clock assistance for critical issues.</p>
+                      <h3 className="text-lg font-semibold text-gray-900">Reliable Support</h3>
+                      <p className="text-gray-600 mt-1">Dedicated assistance during business hours.</p>
                     </div>
                   </div>
                 </div>
@@ -280,7 +313,7 @@ const ContactPage: React.FC = () => {
                 className="bg-red-50 border border-red-200 rounded-lg p-6 mb-8 text-center"
               >
                 <h3 className="text-lg font-semibold text-red-800 mb-2">Something went wrong</h3>
-                <p className="text-red-700">Please try again or contact us directly at +91 08062181876</p>
+                <p className="text-red-700">Please try again or contact us directly at +918347975060</p>
                 <button
                   onClick={() => setIsError(false)}
                   className="mt-4 bg-red-600 text-white px-6 py-2 rounded-lg hover:bg-red-700 transition-colors"
@@ -406,7 +439,7 @@ const ContactPage: React.FC = () => {
                 </div>
 
                 <p className="text-sm text-gray-500 text-center mt-4">
-                  We'll get back to you within 24 hours. For urgent inquiries, call us at +91 08062181876
+                  We'll get back to you within 24 hours. For urgent inquiries, call us at +918347975060
                 </p>
               </motion.form>
             )}

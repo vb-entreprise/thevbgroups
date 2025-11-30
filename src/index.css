@@ -25,6 +25,7 @@
 
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
@@ -54,7 +55,7 @@
 }
 
 /* Interactive Elements */
-button, 
+button,
 a[role="button"] {
   @apply cursor-pointer select-none;
 }
@@ -89,7 +90,7 @@ select {
   .no-print {
     @apply hidden;
   }
-  
+
   a[href]:after {
     content: " (" attr(href) ")";
   }
@@ -171,7 +172,12 @@ body {
 }
 
 /* Heading Styles */
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   @apply font-bold tracking-tight;
 }
 
@@ -221,7 +227,8 @@ table:not([class]) th {
 }
 
 /* Code Blocks */
-pre, code {
+pre,
+code {
   @apply font-mono bg-gray-100 rounded px-2 py-1;
 }
 
@@ -263,52 +270,59 @@ blockquote {
 /* VB Groups Color Palette Variables */
 :root {
   /* Brand Colors */
-  --primary-blue: #1E4BF2;
-  --sky-blue: #A9C9FF;
-  --pure-white: #FFFFFF;
-  --slate-gray: #2E2E2E;
-  --light-gray: #EDEDED;
-  --skin-peach: #F9D5BB;
-  --deep-black: #000000;
-  
+  --primary-blue: #0052FF;
+  /* Electric Blue */
+  --tech-purple: #6C4DFF;
+  /* Tech Purple */
+  --neon-mint: #00F0FF;
+  /* Neon Mint */
+  --magenta-glow: #FF0080;
+  /* Magenta Glow */
+  --charcoal-black: #0A0A0A;
+  /* Charcoal Black */
+  --soft-white: #F8F9FA;
+  /* Soft White */
+  --cool-gray: #1F2937;
+  /* Cool Gray */
+
   /* Gradient Combinations */
-  --hero-gradient: linear-gradient(135deg, var(--slate-gray) 0%, var(--primary-blue) 100%);
-  --cta-gradient: linear-gradient(90deg, var(--primary-blue) 0%, var(--sky-blue) 100%);
-  --section-gradient: linear-gradient(180deg, var(--pure-white) 0%, var(--light-gray) 100%);
+  --hero-gradient: linear-gradient(135deg, var(--primary-blue), var(--tech-purple), var(--neon-mint));
+  --cta-gradient: linear-gradient(90deg, var(--primary-blue) 0%, var(--tech-purple) 100%);
+  --section-gradient: linear-gradient(180deg, var(--soft-white) 0%, #E2E8F0 100%);
 }
 
 /* Custom component styles with new color palette */
 @layer components {
   .btn-primary {
-    @apply bg-vb-primary hover:bg-vb-primary/90 text-vb-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl;
+    @apply bg-gradient-to-r from-vb-primary to-vb-purple text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl hover:shadow-vb-mint/20;
   }
-  
+
   .btn-secondary {
-    @apply bg-vb-white hover:bg-vb-light text-vb-slate border border-vb-light font-semibold py-3 px-6 rounded-lg transition-all duration-300;
+    @apply bg-white hover:bg-vb-light text-vb-charcoal border border-vb-gray font-semibold py-3 px-6 rounded-lg transition-all duration-300;
   }
-  
+
   .card-shadow {
-    box-shadow: 0 4px 6px -1px rgba(46, 46, 46, 0.1), 0 2px 4px -1px rgba(46, 46, 46, 0.06);
+    box-shadow: 0 4px 6px -1px rgba(13, 13, 15, 0.1), 0 2px 4px -1px rgba(13, 13, 15, 0.06);
   }
-  
+
   .hero-section {
     background: var(--hero-gradient);
   }
-  
+
   .text-heading {
-    @apply text-vb-slate font-bold;
+    @apply text-vb-charcoal font-bold;
   }
-  
+
   .text-body {
-    @apply text-vb-slate;
+    @apply text-vb-gray;
   }
-  
+
   .text-muted {
-    @apply text-vb-slate/60;
+    @apply text-vb-gray/60;
   }
-  
+
   .border-accent {
-    @apply border-vb-light;
+    @apply border-vb-mint;
   }
 
   /* Lead Magnet Popup Styles */
@@ -326,11 +340,11 @@ blockquote {
   }
 
   .popup-header h2 {
-    @apply text-[#1E4BF2] mb-4 text-2xl font-bold;
+    @apply text-vb-primary mb-4 text-2xl font-bold;
   }
 
   .popup-header p {
-    @apply text-gray-700 mb-4 text-lg;
+    @apply text-vb-charcoal mb-4 text-lg;
   }
 
   .popup-header ul {
@@ -338,7 +352,7 @@ blockquote {
   }
 
   .popup-header li {
-    @apply mb-3 text-gray-600 text-base flex items-center;
+    @apply mb-3 text-vb-gray text-base flex items-center;
   }
 
   .popup-form {
@@ -346,11 +360,11 @@ blockquote {
   }
 
   .email-input {
-    @apply p-3 border-2 border-gray-200 rounded-lg text-base transition-colors focus:border-[#1E4BF2] focus:outline-none;
+    @apply p-3 border-2 border-gray-200 rounded-lg text-base transition-colors focus:border-vb-primary focus:outline-none;
   }
 
   .submit-button {
-    @apply bg-[#1E4BF2] text-white py-4 px-6 rounded-lg text-lg font-semibold cursor-pointer transition-colors hover:bg-[#1539c7];
+    @apply bg-vb-primary text-white py-4 px-6 rounded-lg text-lg font-semibold cursor-pointer transition-colors hover:bg-vb-purple;
   }
 
   .privacy-note {
@@ -366,7 +380,7 @@ blockquote {
   }
 
   .success-message h2 {
-    @apply text-[#1E4BF2] mb-4;
+    @apply text-vb-primary mb-4;
   }
 
   @keyframes slideIn {
@@ -374,6 +388,7 @@ blockquote {
       opacity: 0;
       transform: translateY(-20px);
     }
+
     to {
       opacity: 1;
       transform: translateY(0);
@@ -388,9 +403,17 @@ html {
 
 /* Gradient animation for hero section */
 @keyframes gradient {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
 }
 
 .animate-gradient {
@@ -400,20 +423,20 @@ html {
 
 /* Additional utility classes for gradients */
 .bg-gradient-primary {
-  @apply bg-gradient-to-r from-vb-primary to-vb-sky;
+  @apply bg-gradient-to-r from-vb-primary to-vb-purple;
 }
 
 .bg-gradient-light {
-  @apply bg-gradient-to-br from-vb-sky/10 to-vb-white;
+  @apply bg-gradient-to-br from-vb-white to-vb-light;
 }
 
 .bg-gradient-dark {
-  @apply bg-gradient-to-br from-vb-slate to-vb-black;
+  @apply bg-gradient-to-br from-vb-charcoal to-black;
 }
 
 /* Text gradient utilities */
 .text-gradient-primary {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-vb-primary to-vb-sky;
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-vb-primary to-vb-mint;
 }
 
 /* Interactive hover effects */
@@ -422,16 +445,16 @@ html {
 }
 
 .hover-glow {
-  @apply transition-shadow duration-300 hover:shadow-lg hover:shadow-vb-primary/20;
+  @apply transition-shadow duration-300 hover:shadow-lg hover:shadow-vb-mint/20;
 }
 
 /* Card styles */
 .card-base {
-  @apply bg-vb-white rounded-lg shadow-md border border-vb-light p-6 hover:shadow-lg transition-shadow duration-300;
+  @apply bg-vb-white rounded-lg shadow-md border border-vb-gray/20 p-6 hover:shadow-lg transition-shadow duration-300;
 }
 
 .card-hover {
-  @apply hover:border-vb-primary/20 hover:shadow-vb-primary/10;
+  @apply hover:border-vb-mint/50 hover:shadow-vb-mint/10;
 }
 
 /* Button variations */
@@ -440,5 +463,5 @@ html {
 }
 
 .btn-light {
-  @apply bg-vb-light text-vb-slate hover:bg-vb-light/80 transition-colors duration-300;
+  @apply bg-vb-light text-vb-charcoal hover:bg-vb-light/80 transition-colors duration-300;
 }

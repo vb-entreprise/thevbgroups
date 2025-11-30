@@ -115,6 +115,11 @@ const WelcomePage: React.FC = () => {
         body: JSON.stringify(formData),
       });
 
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({ error: `HTTP error! status: ${response.status}` }));
+        throw new Error(errorData.error || `Server error: ${response.status}`);
+      }
+
       const result = await response.json();
       console.log('Email service response:', result);
 
@@ -197,7 +202,7 @@ const WelcomePage: React.FC = () => {
                 <div className="flex items-center space-x-3">
                   <Users className="w-8 h-8 text-primary-500" />
                   <div>
-                    <div className="font-semibold text-gray-900">200+ Clients</div>
+                    <div className="font-semibold text-gray-900">Trusted Clients</div>
                     <div className="text-sm text-gray-600">Satisfied Worldwide</div>
                   </div>
                 </div>
@@ -205,24 +210,24 @@ const WelcomePage: React.FC = () => {
                 <div className="flex items-center space-x-3">
                   <CheckCircle className="w-8 h-8 text-primary-500" />
                   <div>
-                    <div className="font-semibold text-gray-900">500+ Projects</div>
-                    <div className="text-sm text-gray-600">Successfully Delivered</div>
+                    <div className="font-semibold text-gray-900">Quality Solutions</div>
+                    <div className="text-sm text-gray-600">Delivered with Excellence</div>
                   </div>
                 </div>
                 
                 <div className="flex items-center space-x-3">
                   <Target className="w-8 h-8 text-primary-500" />
                   <div>
-                    <div className="font-semibold text-gray-900">98% Success Rate</div>
-                    <div className="text-sm text-gray-600">Project Completion</div>
+                    <div className="font-semibold text-gray-900">Client Focused</div>
+                    <div className="text-sm text-gray-600">Building Lasting Partnerships</div>
                   </div>
                 </div>
                 
                 <div className="flex items-center space-x-3">
                   <CheckCircle className="w-8 h-8 text-primary-500" />
                   <div>
-                    <div className="font-semibold text-gray-900">24/7 Support</div>
-                    <div className="text-sm text-gray-600">Always Available</div>
+                    <div className="font-semibold text-gray-900">Reliable Support</div>
+                    <div className="text-sm text-gray-600">During Business Hours</div>
                   </div>
                 </div>
               </div>
@@ -311,7 +316,7 @@ const WelcomePage: React.FC = () => {
                   value={formData.phone}
                   onChange={handleInputChange}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-                  placeholder="+91 08062181876"
+                  placeholder="+918347975060"
                 />
               </div>
 

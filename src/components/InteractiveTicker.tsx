@@ -9,10 +9,10 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { 
-  TrendingUp, 
-  Users, 
-  CheckCircle, 
+import {
+  TrendingUp,
+  Users,
+  CheckCircle,
   Star,
   Zap,
   Globe,
@@ -26,8 +26,8 @@ interface TickerProps {
   direction?: 'left' | 'right';
 }
 
-const InteractiveTicker: React.FC<TickerProps> = ({ 
-  variant = 'stats', 
+const InteractiveTicker: React.FC<TickerProps> = ({
+  variant = 'stats',
   speed = 'medium',
   direction = 'left'
 }) => {
@@ -40,12 +40,12 @@ const InteractiveTicker: React.FC<TickerProps> = ({
   };
 
   const statsData = [
-    { icon: TrendingUp, label: '500+ Projects Completed', color: 'text-blue-500' },
-    { icon: Users, label: '200+ Happy Clients', color: 'text-green-500' },
-    { icon: CheckCircle, label: '98% Success Rate', color: 'text-purple-500' },
-    { icon: Star, label: '4.9/5 Client Rating', color: 'text-yellow-500' },
-    { icon: Zap, label: '50% Faster Delivery', color: 'text-red-500' },
-    { icon: Globe, label: '15+ Countries Served', color: 'text-indigo-500' },
+    { icon: TrendingUp, label: '500+ Projects Completed', color: 'text-vb-primary' },
+    { icon: Users, label: '200+ Happy Clients', color: 'text-vb-mint' },
+    { icon: CheckCircle, label: '98% Success Rate', color: 'text-vb-purple' },
+    { icon: Star, label: '4.9/5 Client Rating', color: 'text-vb-magenta' },
+    { icon: Zap, label: '50% Faster Delivery', color: 'text-vb-primary' },
+    { icon: Globe, label: '15+ Countries Served', color: 'text-vb-mint' },
   ];
 
   const clientsData = [
@@ -60,14 +60,14 @@ const InteractiveTicker: React.FC<TickerProps> = ({
   ];
 
   const technologiesData = [
-    { name: 'React', icon: Code, color: 'bg-blue-500' },
+    { name: 'React', icon: Code, color: 'bg-vb-primary' },
     { name: 'Next.js', icon: Zap, color: 'bg-black' },
-    { name: 'Node.js', icon: Code, color: 'bg-green-500' },
-    { name: 'React Native', icon: Smartphone, color: 'bg-cyan-500' },
-    { name: 'MongoDB', icon: Code, color: 'bg-green-600' },
-    { name: 'AWS', icon: Globe, color: 'bg-orange-500' },
-    { name: 'TypeScript', icon: Code, color: 'bg-blue-600' },
-    { name: 'Tailwind CSS', icon: Code, color: 'bg-teal-500' },
+    { name: 'Node.js', icon: Code, color: 'bg-vb-mint' },
+    { name: 'React Native', icon: Smartphone, color: 'bg-vb-purple' },
+    { name: 'MongoDB', icon: Code, color: 'bg-vb-mint' },
+    { name: 'AWS', icon: Globe, color: 'bg-vb-magenta' },
+    { name: 'TypeScript', icon: Code, color: 'bg-vb-primary' },
+    { name: 'Tailwind CSS', icon: Code, color: 'bg-vb-mint' },
   ];
 
   const achievementsData = [
@@ -126,7 +126,7 @@ const InteractiveTicker: React.FC<TickerProps> = ({
         return achievementsData.map((achievement, index) => (
           <motion.div
             key={index}
-            className="flex items-center space-x-3 bg-gradient-to-r from-primary-500 to-accent-500 text-white px-6 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 mx-4 min-w-max"
+            className="flex items-center space-x-3 bg-gradient-to-r from-vb-primary to-vb-purple text-white px-6 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 mx-4 min-w-max"
             whileHover={{ scale: 1.05, y: -2 }}
           >
             <span className="font-medium">{achievement.text}</span>
@@ -165,4 +165,4 @@ const InteractiveTicker: React.FC<TickerProps> = ({
   );
 };
 
-export default InteractiveTicker; 
+export default InteractiveTicker;

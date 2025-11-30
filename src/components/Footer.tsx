@@ -31,7 +31,7 @@ const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="bg-vb-slate text-vb-white">
+    <footer className="bg-vb-charcoal text-vb-white">
       {/* Main Footer Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
@@ -145,7 +145,7 @@ const Footer: React.FC = () => {
       </div>
 
       {/* Bottom Bar */}
-      <div className="border-t border-vb-black bg-vb-black">
+      <div className="border-t border-vb-charcoal bg-vb-charcoal">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
             <p className="text-vb-light text-sm">
@@ -163,7 +163,7 @@ const Footer: React.FC = () => {
               {/* Scroll to Top Button */}
               <motion.button
                 onClick={scrollToTop}
-                className="bg-vb-slate hover:bg-vb-primary text-vb-white p-2 rounded-full transition-all duration-300 hover:shadow-lg"
+                className="bg-vb-gray hover:bg-vb-primary text-vb-white p-2 rounded-full transition-all duration-300 hover:shadow-lg"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 aria-label="Scroll to top"

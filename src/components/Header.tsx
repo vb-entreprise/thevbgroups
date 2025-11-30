@@ -44,7 +44,6 @@ const Header: React.FC = () => {
     { path: '/portfolio', label: 'Portfolio' },
     { path: '/blog', label: 'Blog' },
     { path: '/careers', label: 'Careers' },
-    { path: '/partners', label: 'Partners' },
     { path: '/contact', label: 'Contact' },
   ];
 
@@ -106,10 +105,10 @@ const Header: React.FC = () => {
               to="/contact"
               className={`px-6 py-2.5 rounded-full font-medium transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl ${
                 isScrolled 
-                  ? 'bg-gradient-to-r from-vb-primary to-vb-sky text-vb-white hover:from-vb-primary hover:to-vb-primary'
+                  ? 'bg-gradient-to-r from-vb-primary to-vb-purple text-vb-white hover:from-vb-primary hover:to-vb-purple'
                   : isHomePage
                   ? 'bg-vb-white/20 backdrop-blur-sm text-vb-white border border-vb-white/30 hover:bg-vb-white/30'
-                  : 'bg-gradient-to-r from-vb-primary to-vb-sky text-vb-white hover:from-vb-primary hover:to-vb-primary'
+                  : 'bg-gradient-to-r from-vb-primary to-vb-purple text-vb-white hover:from-vb-primary hover:to-vb-purple'
               }`}
             >
               Get Free Audit
@@ -155,7 +154,7 @@ const Header: React.FC = () => {
                 <div className="pt-4 border-t border-vb-light">
                   <Link
                     to="/contact"
-                    className="block text-center bg-gradient-to-r from-vb-primary to-vb-sky text-vb-white px-6 py-3 rounded-full font-medium hover:from-vb-primary hover:to-vb-primary transition-all duration-300"
+                    className="block text-center bg-gradient-to-r from-vb-primary to-vb-purple text-vb-white px-6 py-3 rounded-full font-medium hover:from-vb-primary hover:to-vb-purple transition-all duration-300"
                   >
                     Get Free Audit
                   </Link>

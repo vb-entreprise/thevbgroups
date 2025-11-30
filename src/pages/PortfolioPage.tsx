@@ -10,7 +10,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import AnimatedCounter from '../components/AnimatedCounter';
 import InteractiveTicker from '../components/InteractiveTicker';
 import { 
   ExternalLink, 
@@ -203,21 +202,21 @@ const PortfolioPage: React.FC = () => {
             >
               <div className="text-center">
                 <div className="text-3xl font-bold text-primary-600 mb-2">
-                  <AnimatedCounter end={500} suffix="+" duration={2} />
+                  Quality
                 </div>
-                <div className="text-gray-600">Projects Completed</div>
+                <div className="text-gray-600">Excellence in Every Project</div>
               </div>
               <div className="text-center">
                 <div className="text-3xl font-bold text-primary-600 mb-2">
-                  <AnimatedCounter end={200} suffix="+" duration={2} />
+                  Trust
                 </div>
-                <div className="text-gray-600">Happy Clients</div>
+                <div className="text-gray-600">Building Lasting Partnerships</div>
               </div>
               <div className="text-center">
                 <div className="text-3xl font-bold text-primary-600 mb-2">
-                  <AnimatedCounter end={98} suffix="%" duration={2} />
+                  Innovation
                 </div>
-                <div className="text-gray-600">Success Rate</div>
+                <div className="text-gray-600">Cutting-Edge Solutions</div>
               </div>
             </motion.div>
           </motion.div>

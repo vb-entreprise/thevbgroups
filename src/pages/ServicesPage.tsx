@@ -221,56 +221,56 @@ const ServicesPage: React.FC = () => {
                   transition={{ duration: 0.3 }}
                   className="bg-white p-8 rounded-2xl shadow-lg border border-gray-100"
                 >
-                  {/* Extract the icon component to a variable for JSX usage */}
                   {(() => {
                     const ServiceIcon = services[activeService].icon;
+                    const currentService = services[activeService];
                     return (
                       <>
-                  <div className={`p-4 rounded-xl bg-gradient-to-r ${services[activeService].color} inline-block mb-6`}>
-                    <ServiceIcon className="w-8 h-8 text-white" />
-                  </div>
-                  
-                  <h2 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-4">
-                    {services[activeService].title}
-                  </h2>
-                  
-                  <p className="text-gray-600 mb-8 leading-relaxed">
-                    {services[activeService].description}
-                  </p>
-                  
-                  <div className="mb-8">
-                    <h3 className="text-lg font-semibold text-gray-900 mb-4">Key Features:</h3>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      {services[activeService].features.map((feature, idx) => (
-                        <div key={idx} className="flex items-center space-x-3">
-                          <CheckCircle className="w-5 h-5 text-accent-500 flex-shrink-0" />
-                          <span className="text-gray-700 text-sm">{feature}</span>
+                        <div className={`p-4 rounded-xl bg-gradient-to-r ${currentService.color} inline-block mb-6`}>
+                          <ServiceIcon className="w-8 h-8 text-white" />
                         </div>
-                      ))}
-                    </div>
-                  </div>
-                  
-                  <div className="mb-8">
-                    <h3 className="text-lg font-semibold text-gray-900 mb-4">Technologies:</h3>
-                    <div className="flex flex-wrap gap-2">
-                      {services[activeService].technologies.map((tech, idx) => (
-                        <span
-                          key={idx}
-                          className="px-3 py-1 bg-gray-100 text-gray-700 text-sm rounded-full"
+                        
+                        <h2 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-4">
+                          {currentService.title}
+                        </h2>
+                        
+                        <p className="text-gray-600 mb-8 leading-relaxed">
+                          {currentService.description}
+                        </p>
+                        
+                        <div className="mb-8">
+                          <h3 className="text-lg font-semibold text-gray-900 mb-4">Key Features:</h3>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            {currentService.features.map((feature, idx) => (
+                              <div key={idx} className="flex items-center space-x-3">
+                                <CheckCircle className="w-5 h-5 text-accent-500 flex-shrink-0" />
+                                <span className="text-gray-700 text-sm">{feature}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                        
+                        <div className="mb-8">
+                          <h3 className="text-lg font-semibold text-gray-900 mb-4">Technologies:</h3>
+                          <div className="flex flex-wrap gap-2">
+                            {currentService.technologies.map((tech, idx) => (
+                              <span
+                                key={idx}
+                                className="px-3 py-1 bg-gray-100 text-gray-700 text-sm rounded-full"
+                              >
+                                {tech}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                        
+                        <Link
+                          to="/contact"
+                          className="inline-flex items-center bg-gradient-to-r from-primary-600 to-primary-700 text-white px-6 py-3 rounded-full font-semibold hover:from-primary-700 hover:to-primary-800 transition-all duration-300 transform hover:scale-105 shadow-lg"
                         >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                  
-                  <Link
-                    to="/contact"
-                    className="inline-flex items-center bg-gradient-to-r from-primary-600 to-primary-700 text-white px-6 py-3 rounded-full font-semibold hover:from-primary-700 hover:to-primary-800 transition-all duration-300 transform hover:scale-105 shadow-lg"
-                  >
-                    Get Started
-                    <ArrowRight className="w-4 h-4 ml-2" />
-                  </Link>
+                          Get Started
+                          <ArrowRight className="w-4 h-4 ml-2" />
+                        </Link>
                       </>
                     );
                   })()}

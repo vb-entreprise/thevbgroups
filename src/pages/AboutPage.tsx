@@ -9,7 +9,6 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import AnimatedCounter from '../components/AnimatedCounter';
 import InteractiveTicker from '../components/InteractiveTicker';
 import { 
   Target, 
@@ -166,44 +165,30 @@ const AboutPage: React.FC = () => {
               {[
                 {
                   year: '2019',
-                  title: 'Company Founded',
-                  description: 'Started as a small team of 3 passionate developers and marketers with a vision to help businesses grow digitally.',
+                  title: 'Started With Purpose',
+                  description: 'What began as small projects taken on during my studies soon evolved into a passion. A single laptop, a vision, and the commitment to create meaningful digital solutions.',
                   icon: Zap,
                   position: 'left'
                 },
                 {
                   year: '2020',
-                  title: 'First 50 Clients',
-                  description: 'Reached our first milestone of 50 satisfied clients, establishing our reputation for quality and reliability.',
+                  title: 'Our First Big Win',
+                  description: 'By consistently delivering high-quality work, I crossed the milestone of 20 clients, laying the foundation of what would become a long-term journey.',
                   icon: Users,
                   position: 'right'
                 },
                 {
-                  year: '2021',
-                  title: 'Global Expansion',
-                  description: 'Expanded our services internationally, serving clients across India, USA, and Europe.',
-                  icon: Globe,
-                  position: 'left'
-                },
-                {
                   year: '2022',
-                  title: 'AI Integration',
-                  description: 'Pioneered AI-powered solutions and automation tools, staying ahead of industry trends.',
-                  icon: Zap,
-                  position: 'right'
-                },
-                {
-                  year: '2023',
-                  title: '200+ Projects',
-                  description: 'Successfully completed over 200 projects with a 98% client satisfaction rate.',
+                  title: 'Going Full-Time & Leveling Up',
+                  description: 'Stepped into the business full-time. Expanded the team, upgraded capabilities, and started delivering high-impact projects across industries.',
                   icon: TrendingUp,
                   position: 'left'
                 },
                 {
-                  year: '2024',
-                  title: 'Continued Growth',
-                  description: 'Expanding our services and team to better serve our growing client base worldwide.',
-                  icon: TrendingUp,
+                  year: '2025–Now',
+                  title: 'Serving the World',
+                  description: 'Today, our work spans continents — partnering with clients in the UK, USA, Australia, Canada, Dubai, and India. A global footprint built on trust, innovation, and results.',
+                  icon: Globe,
                   position: 'right'
                 }
               ].map((milestone, index) => (
@@ -334,10 +319,10 @@ const AboutPage: React.FC = () => {
             className="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center"
           >
             {[
-              { number: 500, suffix: '+', label: 'Projects Completed', icon: CheckCircle },
-              { number: 200, suffix: '+', label: 'Happy Clients', icon: Users },
-              { number: 98, suffix: '%', label: 'Satisfaction Rate', icon: Heart },
-              { number: 5, suffix: '+', label: 'Years Experience', icon: Calendar },
+              { label: 'Quality Projects', icon: CheckCircle, text: 'Excellence' },
+              { label: 'Trusted Clients', icon: Users, text: 'Partnerships' },
+              { label: 'Client Focus', icon: Heart, text: 'Dedication' },
+              { label: 'Years Experience', icon: Calendar, text: 'Since 2019' },
             ].map((stat, index) => (
               <motion.div
                 key={index}
@@ -348,12 +333,7 @@ const AboutPage: React.FC = () => {
                   <stat.icon className="w-8 h-8 text-white" />
                 </div>
                 <div className="text-3xl lg:text-4xl font-bold mb-2">
-                  <AnimatedCounter 
-                    end={stat.number} 
-                    suffix={stat.suffix}
-                    duration={2.5}
-                    className="text-white"
-                  />
+                  {stat.text}
                 </div>
                 <div className="text-blue-100 text-sm lg:text-base">{stat.label}</div>
               </motion.div>

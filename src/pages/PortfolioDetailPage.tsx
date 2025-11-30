@@ -134,7 +134,7 @@ const PortfolioDetailPage: React.FC = () => {
         {
           title: 'Customer Support Automation',
           description: 'Manual customer support was overwhelming during peak times',
-          solution: 'Integrated AI-powered chatbot to handle common queries and provide 24/7 support'
+          solution: 'Integrated AI-powered chatbot to handle common queries and provide automated support'
         },
         {
           title: 'UK Alcohol Delivery Compliance',
@@ -238,7 +238,7 @@ const PortfolioDetailPage: React.FC = () => {
          { phase: 'Requirements & Design', duration: '2 weeks', description: 'Requirements gathering, wireframes, and UI/UX design in Figma' },
          { phase: 'Native App Development', duration: '4 weeks', description: 'Android (Kotlin) & iOS (Swift) base app development' },
          { phase: 'Backend & CMS', duration: '3 weeks', description: 'Laravel CMS development and API integration' },
-         { phase: 'Beta Testing', duration: '1 week', description: 'Beta testing with 50+ users and venue partners' },
+         { phase: 'Beta Testing', duration: '1 week', description: 'Beta testing with selected users and venue partners' },
                    { phase: 'Launch Preparation', duration: '2 weeks', description: 'Bug fixes, optimization, and final launch preparation' }
         ]
       },

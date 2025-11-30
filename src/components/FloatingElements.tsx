@@ -68,7 +68,7 @@ export const FloatingActionButton: React.FC = () => {
     {
       icon: <Phone className="w-5 h-5" />,
       label: 'Call Us',
-      href: 'tel:+91-08062181876',
+      href: 'tel:+918347975060',
       bgColor: 'bg-green-500',
       hoverBgColor: 'hover:bg-green-600'
     },
